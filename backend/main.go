@@ -10,7 +10,8 @@ import (
 func main() {
 	router := gin.Default()
 
-	router.GET("/hello",controllers.GetMovies())
+	router.GET("/movies",controllers.GetMovies())
+	router.GET("/movie/:imdb_id",controllers.GetMovie())
 
 	if err := router.Run(":8000");err != nil {
 		fmt.Println("Faild to  strart server")
