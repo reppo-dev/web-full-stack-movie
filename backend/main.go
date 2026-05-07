@@ -1,6 +1,7 @@
 package main
 
 import (
+	"backend/controllers"
 	"fmt"
 
 	"github.com/gin-gonic/gin"
@@ -9,7 +10,7 @@ import (
 func main() {
 	router := gin.Default()
 
-	router.GET("/hello",func(ctx *gin.Context) {ctx.String(200,"Hello Mgic Stram Movie")})
+	router.GET("/hello",controllers.GetMovies())
 
 	if err := router.Run(":8000");err != nil {
 		fmt.Println("Faild to  strart server")
