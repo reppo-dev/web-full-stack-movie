@@ -3,6 +3,7 @@ package controllers
 import (
 	"backend/database"
 	"backend/models"
+	"backend/utils"
 	"context"
 	"net/http"
 	"time"
@@ -97,6 +98,28 @@ func loginUser() gin.HandlerFunc {
 			c.JSON(http.StatusUnauthorized,gin.H{"error":"Invalid email or password"})
 			return
 		}
-		
+
+		token , refreshToken ,err := utils.GenrateAllTokens(foundUser.Email,foundUser.FirstName,foundUser.LastName,foundUser.Role,foundUser.UserID)
+
+		if err != nil {
+			c.JSON(http.StatusInternalServerError,gin.H{"error":"Failed to generate tokens"})
+			return 
+		}
+
+		if err := utils.UpdateAllToken(foundUser.UserID,token,refreshToken);err != nil {
+			c.JSON(http.StatusInternalServerError,gin.H{"error":"Failed to update tokens"})
+			return
+		}
+
+		c.JSON(http.StatusOK,models.UserResponse{
+			UserId: foundUser.UserID,
+			FristName: foundUser.FirstName,
+			LastName: foundUser.LastName,
+			Email: foundUser.Email,
+			Role: foundUser.Role,
+			Token: token,
+			RefreshToken: refreshToken,
+			FavouriteGenres: foundUser.FavouriteGenres,
+		})
 	}
 }
