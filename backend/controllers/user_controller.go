@@ -72,7 +72,7 @@ func RegisterUser() gin.HandlerFunc {
 	}
 }
 
-func loginUser() gin.HandlerFunc {
+func LoginUser() gin.HandlerFunc {
 	return func(c *gin.Context) {
 		var userLogin models.Userlogin
 
