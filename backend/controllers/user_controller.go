@@ -88,7 +88,7 @@ func LoginUser() gin.HandlerFunc {
 
 		err := userCollection.FindOne(ctx,bson.M{"email":userLogin.Email}).Decode(&foundUser)
 		if err != nil {
-			c.JSON(http.StatusUnauthorized,gin.H{"error":"Invalid email or password"})
+			c.JSON(http.StatusBadRequest, gin.H{"error":"Invalid input data","details": err.Error(),})
 			return
 		}
 

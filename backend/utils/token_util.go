@@ -39,7 +39,7 @@ func GenrateAllTokens(email , firstName , lastName , role,userId string) (string
 		},
 	}
 
-	token := jwt.NewWithClaims(jwt.SigningMethodES256,claims)
+	token := jwt.NewWithClaims(jwt.SigningMethodHS256,claims)
 	signedToken, err := token.SignedString([]byte(SECRET_KEY))
 
 	if err != nil {
@@ -59,7 +59,7 @@ func GenrateAllTokens(email , firstName , lastName , role,userId string) (string
 		},
 	}
 
-	refreshToken := jwt.NewWithClaims(jwt.SigningMethodES256,refreshClaims)
+	refreshToken := jwt.NewWithClaims(jwt.SigningMethodHS256,refreshClaims)
 	signedRefreshToken, err := refreshToken.SignedString([]byte(SECRET_REFRESH_KEY))
 
 	if err != nil {
