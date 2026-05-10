@@ -17,6 +17,7 @@ var movieCollection *mongo.Collection = database.OpenCollection("movies")
 
 var validate  = validator.New()
 
+
 func GetMovies() gin.HandlerFunc {
 	return func(c *gin.Context) {
 		ctx , cancel := context.WithTimeout(context.Background(),100 * time.Second)
@@ -42,6 +43,7 @@ func GetMovies() gin.HandlerFunc {
 	}
 }
 
+
 func GetMovie() gin.HandlerFunc {
 	return func(c *gin.Context) {
 		ctx , cancel := context.WithTimeout(context.Background(),100 * time.Second)
@@ -64,6 +66,7 @@ func GetMovie() gin.HandlerFunc {
 		c.JSON(http.StatusOK,movie)
 	}
 }
+
 
 func AddMovie() gin.HandlerFunc {
 	return func(c *gin.Context) {

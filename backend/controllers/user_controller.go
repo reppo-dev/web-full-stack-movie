@@ -26,6 +26,7 @@ func HashPassword(password string) (string,error) {
 	return string(hashPassword) , nil
 }
 
+
 func RegisterUser() gin.HandlerFunc {
 	return func(c *gin.Context) {
 		var user models.User
@@ -69,6 +70,23 @@ func RegisterUser() gin.HandlerFunc {
 		}
 
 		c.JSON(http.StatusOK,result)
+	}
+}
+
+func Loginus() gin.HandlerFunc {
+	return func(c *gin.Context) {
+		var userLogin models.Userlogin
+
+		c.ShouldBindJSON(userLogin)
+		ctx , cancel := context.WithTimeout(context.Background(),100 * time.Second)
+		defer cancel()
+
+		var foundUser models.User
+
+		userCollection.FindOne(ctx,bson.M{"email":userLogin.Email}).Decode(foundUser)
+		bcrypt.CompareHashAndPassword([]byte(foundUser.Password),[]byte(userLogin.Password))
+
+		
 	}
 }
 
